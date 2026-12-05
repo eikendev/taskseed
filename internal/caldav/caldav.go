@@ -181,7 +181,7 @@ func (c *Client) CreateTask(ctx context.Context, task NewTask) error {
 
 	resource := task.InstanceID + ".ics"
 
-	_, err := c.client.PutCalendarObject(ctx, joinPath(c.calendarPath, resource), cal)
+	_, err := c.client.PutCalendarObject(ctx, joinPath(c.calendarPath, resource), cal, nil)
 	if err != nil {
 		slog.Error("failed to create caldav task", "calendar", c.calendarPath, "id", task.InstanceID, "error", err)
 		return fmt.Errorf("create caldav task: %w", err)
